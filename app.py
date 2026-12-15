@@ -38,13 +38,23 @@ def allowed_file(filename):
 
 
 app = Flask(__name__)
-app.secret_key = "Sessiontest"
-#app.config['MONGO_DBNAME'] = 'readfilecount'
-app.config['MONGO_URI'] = 'mongodb+srv://user1:shubham123@readwords.xo8m9.mongodb.net/readfilecount?retryWrites=true&w=majority'
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-#mongo = pymongo(app)
-mongo = pymongo.MongoClient(
-    "mongodb+srv://user1:shubham123@readwords.xo8m9.mongodb.net/readfilecount?retryWrites=true&w=majority", tlsCAFile=certifi.where())
+
+
+def required_setting(name):
+    value = os.environ.get(name)
+    if not value or not value.strip():
+        raise RuntimeError(f"Set {name} before starting the app.")
+    return value
+
+
+app.secret_key = required_setting("FLASK_SECRET_KEY")
+app.config["MONGO_URI"] = required_setting("MONGO_URI")
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+
+mongo_options = {}
+if app.config["MONGO_URI"].startswith("mongodb+srv://"):
+    mongo_options["tlsCAFile"] = certifi.where()
+mongo = pymongo.MongoClient(app.config["MONGO_URI"], **mongo_options)
 db = mongo.readwords
 fs = GridFS(db)
 #db = mongo.get_database('readwords')
@@ -239,4 +249,5 @@ def logout():
         return render_template('index.html')
 
 
-app.run(debug=True, host="0.0.0.0")
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", debug=False)

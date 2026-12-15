@@ -40,7 +40,12 @@ py -3.10 -m venv .venv
 New-Item -ItemType Directory -Force static\uploads
 ```
 
-Before launching, configure a local copy of [app.py](app.py) with a fresh Flask session key and your own MongoDB settings. Update the actual `MongoClient` constructor as well as `MONGO_URI`. The database user needs read and write access to `readwords.readfilecount`. Use a loopback host and disable debug mode for the demo. Keep local credentials out of source control.
+Start a local MongoDB server with access to `readwords.readfilecount`. Set the following variables in the same PowerShell session. The generated session key lasts for that session. For a remote database, supply your own MongoDB URI through a secret manager.
+
+```powershell
+$env:FLASK_SECRET_KEY = .\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
+$env:MONGO_URI = "mongodb://127.0.0.1:27017"
+```
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
