@@ -1,0 +1,56 @@
+# Flask sign-in and word counter
+
+![Python](https://img.shields.io/badge/Python-25476A?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-263238?logo=flask&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-126245?logo=mongodb&logoColor=white) ![bcrypt](https://img.shields.io/badge/bcrypt-633D93)
+
+Register an account, sign in, and upload a UTF-8 text file to see its word count. This Flask demo stores account records in MongoDB and uploaded files on the local filesystem.
+
+## How a request moves through the app
+
+```mermaid
+flowchart TD
+    A[Registration form] --> B[Check email and username]
+    B --> C[Hash password with bcrypt]
+    C --> D[(MongoDB accounts)]
+    D --> E[Verify login with bcrypt]
+    E --> F[Set session username]
+    F --> G[Save uploaded text file]
+    G --> H[Split text on whitespace]
+    H --> I[Render count and file name]
+```
+
+## Try a small example
+
+1. Register at `/registration/` with a demo account and sign in at `/login`.
+2. Save the following text as `example.txt` using UTF-8. Upload it from `/index`.
+
+   ```text
+   Hello,   Flask!
+   One more line.
+   ```
+
+3. Expect **5 words**. Python's `str.split()` treats runs of spaces and newlines as separators and keeps punctuation attached to words.
+
+## Local setup
+
+Use Windows for the existing backslash-based upload paths. In PowerShell, from the repository root, prepare an isolated environment and the parent upload directory.
+
+```powershell
+py -3.10 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install Flask "pymongo[srv]>=3.12,<4" certifi bcrypt
+New-Item -ItemType Directory -Force static\uploads
+```
+
+Before launching, configure a local copy of [app.py](app.py) with a fresh Flask session key and your own MongoDB settings. Update the actual `MongoClient` constructor as well as `MONGO_URI`. The database user needs read and write access to `readwords.readfilecount`. Use a loopback host and disable debug mode for the demo. Keep local credentials out of source control.
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Visit [localhost:5000](http://localhost:5000/). Registration calls the legacy `Collection.insert()` method, which requires PyMongo 3.x.
+
+## Scope
+
+- The extension filter accepts DOC and DOCX files, but the reader decodes plain UTF-8. Use TXT files for meaningful counts.
+- The result and download handlers share process-level state. Run the walkthrough with one local user and disposable files.
+
+[Application routes](app.py) · [Templates](templates/) · [Dependency list](requirements.txt)
