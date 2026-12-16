@@ -4,6 +4,12 @@
 
 Register an account, sign in, and upload a UTF-8 text file to see its word count. This Flask demo stores account records in MongoDB and uploaded files on the local filesystem.
 
+[Example](#try-the-example) · [Architecture](#how-a-request-moves-through-the-app) · [Setup](#local-setup) · [Trade-offs](#trade-offs)
+
+## Try the example
+
+Register a local test account, sign in, and upload a UTF-8 TXT file. The example below gives an expected word count you can compare with the result.
+
 ## How a request moves through the app
 
 ```mermaid
@@ -59,3 +65,7 @@ Visit [localhost:5000](http://localhost:5000/). Registration calls the legacy `C
 - The result and download handlers share process-level state. Run the walkthrough with one local user and disposable files.
 
 [Application routes](app.py) · [Templates](templates/) · [Dependency list](requirements.txt)
+
+## Trade-offs
+
+Use disposable files and a single local session. The result and download routes share application state.
