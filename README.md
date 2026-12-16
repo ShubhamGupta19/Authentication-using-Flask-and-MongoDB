@@ -6,6 +6,10 @@ Register an account, sign in, and upload a UTF-8 text file to see its word count
 
 [Example](#try-the-example) · [Architecture](#how-a-request-moves-through-the-app) · [Setup](#local-setup) · [Trade-offs](#trade-offs)
 
+## Tech stack flow
+
+![Flask to bcrypt to MongoDB to Flask · Python](docs/tech-stack-flow.svg)
+
 ## Try the example
 
 Register a local test account, sign in, and upload a UTF-8 TXT file. The example below gives an expected word count you can compare with the result.
