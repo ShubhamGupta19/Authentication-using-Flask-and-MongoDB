@@ -6,15 +6,13 @@ Register an account, sign in, and upload a UTF-8 text file to see its word count
 
 [Example](#try-the-example) · [Architecture](#how-a-request-moves-through-the-app) · [Setup](#local-setup) · [Trade-offs](#trade-offs)
 
-## Tech stack flow
-
-![Flask to bcrypt to MongoDB to Flask · Python](docs/tech-stack-flow.svg)
-
 ## Try the example
 
 Register a local test account, sign in, and upload a UTF-8 TXT file. The example below gives an expected word count you can compare with the result.
 
-## How a request moves through the app
+## System architecture
+
+### How a request moves through the app
 
 ```mermaid
 flowchart TD
@@ -27,6 +25,14 @@ flowchart TD
     G --> H[Split text on whitespace]
     H --> I[Render count and file name]
 ```
+
+## Tech stack flow
+
+![Flask to bcrypt to MongoDB to Flask · Python](docs/tech-stack-flow.svg)
+
+## Validation
+
+Use a disposable UTF-8 text file with a known word count to validate the upload flow. Keep the walkthrough to one local session because the result state is shared.
 
 ## Try a small example
 
